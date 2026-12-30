@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok Usability Redesign — Concept by Judith Lopez</title>
+<meta name="description" content="A personal concept redesign of TikTok focused on usability, navigation and accessibility. Not affiliated with TikTok.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Wix+Madefor+Display:wght@600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage">
+  <div class="phone" id="phone">
+    <div class="notch" aria-hidden="true"></div>
+
+    <!-- HOME -->
+    <section class="screen screen-home is-active" id="screen-home" aria-label="Home feed">
+      <img class="feed-media" id="feedMedia" src="assets/matcha-hero.jpg" alt="Elena Lin pouring steamed milk into an iced matcha latte in a modern kitchen">
+      <div class="feed-shade" aria-hidden="true"></div>
+      <header class="home-top">
+        <div class="logo" aria-label="TikTok">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path class="note-cyan" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/><path class="note-pink" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/><path class="note-white" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/></svg>
+          <span>TikTok</span>
+        </div>
+        <nav class="feed-tabs" role="tablist" aria-label="Feed">
+          <button role="tab" aria-selected="false" data-feed="following">Following</button>
+          <button role="tab" aria-selected="true" class="is-on" data-feed="foryou">For You</button>
+          <button role="tab" aria-selected="false" data-feed="live">Live</button>
+        </nav>
+        <button class="icon-btn glass" data-toast="Search is a demo in this concept" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+      </header>
+
+      <div class="home-chips">
+        <button class="chip glass" data-go="stories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2" stroke-dasharray="4 3"/></svg>
+          Stories <span class="chip-count">4 active</span>
+        </button>
+        <button class="chip glass" data-go="shop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.4 4h13.2L20 9.5a3.4 3.4 0 0 1-6.8 0 3.4 3.4 0 0 1-6.4 0A3.4 3.4 0 0 1 4 9.5Z"/><path d="M5.5 12.5V20h13v-7.5"/></svg>
+          TikTok Shop <span class="chip-count" id="ordersChip">2 orders</span>
+        </button>
+        <span class="chip glass cc" id="captionsChip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6"/></svg>
+          Captions On
+        </span>
+      </div>
+
+      <div class="feed-rail" aria-label="Video actions">
+        <span class="rail-tag" id="feedTag">For You · #12</span>
+        <button class="rail-btn" id="likeBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2Z"/></svg>
+          <span id="likeLabel">Like · 42K</span>
+        </button>
+        <button class="rail-btn" data-toast="Comments open here in the full app">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>
+          <span>Reply · 1.2K</span>
+        </button>
+        <button class="rail-btn" id="saveBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4-6 4V3.5Z"/></svg>
+          <span id="saveLabel">Save · 8.9K</span>
+        </button>
+        <button class="rail-btn" data-toast="Link copied to share this video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.5 19 3l-2.5 6M19 3l-7.5 7.5M10 6H5v13h13v-5"/></svg>
+          <span>Share</span>
+        </button>
+      </div>
+
+      <div class="feed-meta">
+        <p class="caption cc" id="feedCaption">“Pour oat milk slowly over whisked ceremonial matcha so the layers stay crisp.”</p>
+        <div class="creator-row">
+          <img class="avatar-img" id="feedAvatar" src="assets/elena-face.jpg" alt="">
+          <strong id="feedHandle">@elenacooks</strong>
+          <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account"><path d="M12 2.5 14.6 5l3.5-.4.9 3.4 3 1.9-1.5 3.1 1.5 3.1-3 1.9-.9 3.4-3.5-.4L12 23.5 9.4 21l-3.5.4L5 18 2 16.1 3.5 13 2 9.9l3-1.9.9-3.4 3.5.4Z"/><path class="tick" d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg>
+          <button class="follow-btn" id="followBtn" aria-pressed="false">Follow</button>
+        </div>
+        <p class="feed-title" id="feedTitle">2-minute iced matcha latte</p>
+        <p class="feed-sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+          <span id="feedSound">Original sound — Elena Lin</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="screen" id="screen-stories" aria-label="Stories" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Feed</button>
+        <h1>Stories</h1>
+        <span class="bar-note">4 active</span>
+      </header>
+      <div class="scroll">
+        <div class="filter-row" role="group" aria-label="Filter stories">
+          <button class="filter-chip is-on" data-story-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" data-story-filter="friend" aria-pressed="false">Friends</button>
+          <button class="filter-chip" data-story-filter="verified" aria-pressed="false">Verified</button>
+          <button class="filter-chip" data-story-filter="live" aria-pressed="false"><span class="live-dot" aria-hidden="true"></span>Live</button>
+        </div>
+        <p class="section-label">Up next</p>
+        <div id="storyList">
+          <article class="story-card" data-type="friend">
+            <span class="ring ring-friend"><span class="initials ini-maya" aria-hidden="true">ML</span></span>
+            <div class="story-text">
+              <div class="row-between"><h2>Maya Lin</h2><span class="count-badge">2/3 new</span></div>
+              <p class="type-label">Friend</p>
+              <p class="cc-line cc">CC: “Morning matcha prep”</p>
+            </div>
+            <button class="mini-btn" data-toast="Opening Maya Lin's story">Watch</button>
+          </article>
+          <article class="story-card" data-type="live">
+            <span class="ring ring-live"><span class="initials ini-marcus" aria-hidden="true">MC</span></span>
+            <div class="story-text">
+              <div class="row-between"><h2>Marcus Cole</h2><span class="live-badge">LIVE</span></div>
+              <p class="type-label">Live stream</p>
+              <p class="cc-line cc">CC: “Live synth jam”</p>
+            </div>
+            <button class="mini-btn" data-toast="Joining Marcus Cole's live stream">Join</button>
+          </article>
+          <article class="story-card" data-type="verified">
+            <span class="ring ring-verified"><img src="assets/elena-face.jpg" alt=""></span>
+            <div class="story-text">
+              <div class="row-between"><h2>Elena Lin</h2><span class="count-badge">4/4 new</span></div>
+              <p class="type-label">Verified</p>
+              <p class="cc-line cc">CC: “5-min noodle bowl”</p>
+            </div>
+            <button class="mini-btn" data-toast="Opening Elena Lin's story">Watch</button>
+          </article>
+          <article class="story-card" data-type="friend">
+            <span class="ring ring-friend"><span class="initials ini-kenji" aria-hidden="true">KS</span></span>
+            <div class="story-text">
+              <div class="row-between"><h2>Kenji Sato</h2><span class="count-badge muted">1/2 left</span></div>
+              <p class="type-label">Friend</p>
+              <p class="cc-line cc">CC: “Lighting setup tour”</p>
+            </div>
+            <button class="mini-btn" data-toast="Opening Kenji Sato's story">Watch</button>
+          </article>
+        </div>
+        <p class="empty-note" id="storyEmpty" hidden>No stories in this filter right now.</p>
+        <aside class="info-card">
+          <h2>How story rings work</h2>
+          <p>Solid ring segments show unwatched stories, dashed segments show watched ones, and badges state the exact count or LIVE status. Nothing is communicated by colour alone.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="screen" id="screen-shop" aria-label="TikTok Shop" hidden>
+      <header class="app-bar">
+        <h1 class="bar-title-left">TikTok Shop</h1>
+        <button class="cart-btn" id="cartBtn" data-toast="Your cart has 1 item">Cart <span class="cart-count" id="cartCount">1</span></button>
+      </header>
+      <div class="scroll">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <span class="sr-only">Search TikTok Shop</span>
+          <input type="search" id="shopSearch" placeholder="Search TikTok Shop" autocomplete="off">
+        </label>
+
+        <section class="orders-card" aria-labelledby="ordersTitle">
+          <div class="row-between">
+            <h2 id="ordersTitle">My orders (2)</h2>
+            <button class="text-btn" data-go="order">View all</button>
+          </div>
+          <button class="order-row" data-go="order">
+            <img src="assets/tripod.jpg" alt="">
+            <span class="order-row-text">
+              <strong>Lumia Mini Tripod</strong>
+              <span class="status-line"><span class="status-dot" aria-hidden="true"></span>Out for delivery · Today</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+          <ol class="mini-timeline" aria-label="Delivery progress: paid, shipped, out for delivery. Delivered is pending.">
+            <li class="done"><span aria-hidden="true">✓</span>Paid</li>
+            <li class="done"><span aria-hidden="true">✓</span>Shipped</li>
+            <li class="current"><span aria-hidden="true">●</span>Out now</li>
+            <li><span aria-hidden="true">○</span>Delivered</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-go="order">Track order</button>
+            <button class="btn btn-ghost" data-toast="Returns and help open here">Returns &amp; help</button>
+          </div>
+        </section>
+
+        <h2 class="section-label">Categories</h2>
+        <div class="filter-row" role="group" aria-label="Filter products by category">
+          <button class="filter-chip is-on" data-cat="all" aria-pressed="true">All</button>
+          <button class="filter-chip" data-cat="gear" aria-pressed="false">Creator gear</button>
+          <button class="filter-chip" data-cat="audio" aria-pressed="false">Audio</button>
+          <button class="filter-chip" data-cat="skincare" aria-pressed="false">Skincare</button>
+          <button class="filter-chip" data-cat="desk" aria-pressed="false">Home desk</button>
+        </div>
+
+        <h2 class="section-label">Shoppable videos</h2>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-cat="gear desk" data-name="studio ring light soft key light">
+            <img src="assets/ring-light.jpg" alt="Studio ring light glowing above a creator desk">
+            <p class="cc-line cc">CC: “Soft key light for night shoots.”</p>
+            <h3>Studio Ring Light</h3>
+            <p class="rating"><span aria-hidden="true">★</span> 4.9 (410 reviews)</p>
+            <div class="row-between"><strong class="price">$28.00</strong><button class="mini-btn add-cart">Add</button></div>
+          </article>
+          <article class="product-card" data-cat="skincare" data-name="barrier serum fragrance-free skincare">
+            <div class="serum-visual" role="img" aria-label="Barrier serum bottle illustration">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="48" y="14" width="24" height="16" rx="3" fill="#262629"/><path d="M54 30h12v10H54z" fill="#9EAEAD"/><rect x="38" y="40" width="44" height="66" rx="10" fill="#123b3a"/><rect x="46" y="58" width="28" height="30" rx="4" fill="#FFF6E9"/><path d="M51 68h18M51 76h12" stroke="#123b3a" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <p class="cc-line cc">CC: “Fragrance-free daily serum.”</p>
+            <h3>Barrier Serum</h3>
+            <p class="rating"><span aria-hidden="true">★</span> 4.8 (892 reviews)</p>
+            <div class="row-between"><strong class="price">$22.50</strong><button class="mini-btn add-cart">Add</button></div>
+          </article>
+          <article class="product-card" data-cat="gear" data-name="lumia magnetic mini tripod">
+            <img src="assets/tripod.jpg" alt="Lumia magnetic mini tripod in matte black">
+            <p class="cc-line cc">CC: “Snaps onto your phone in one second.”</p>
+            <h3>Lumia Mini Tripod</h3>
+            <p class="rating"><span aria-hidden="true">★</span> 4.7 (1,204 reviews)</p>
+            <div class="row-between"><strong class="price">$34.99</strong><button class="mini-btn add-cart">Add</button></div>
+          </article>
+          <article class="product-card" data-cat="audio desk" data-name="audiocraft wireless headphones earbuds audio">
+            <img src="assets/headphones.jpg" alt="Wireless headphones resting beside a creator desk">
+            <p class="cc-line cc">CC: “Clean audio for desk recordings.”</p>
+            <h3>AudioCraft Headphones</h3>
+            <p class="rating"><span aria-hidden="true">★</span> 4.6 (318 reviews)</p>
+            <div class="row-between"><strong class="price">$59.00</strong><button class="mini-btn add-cart">Add</button></div>
+          </article>
+        </div>
+        <p class="empty-note" id="productEmpty" hidden>No products match that search. Try “ring light” or “serum”.</p>
+      </div>
+    </section>
+
+    <!-- ORDER DETAIL -->
+    <section class="screen" id="screen-order" aria-label="Order detail" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <h1>Order detail</h1>
+        <button class="text-btn" data-toast="Help for this order opens here">Help</button>
+      </header>
+      <div class="scroll">
+        <div class="order-head card">
+          <img src="assets/tripod.jpg" alt="Lumia Magnetic Mini Tripod in matte black">
+          <div>
+            <h2>Lumia Magnetic Mini Tripod</h2>
+            <p class="muted">Matte Black · Qty 1 · <strong class="price">$34.99</strong></p>
+            <p class="seller">Lumia Studio <span class="verified-word">Verified seller</span></p>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="deliveryTitle">
+          <div class="row-between">
+            <h2 id="deliveryTitle">Delivery status</h2>
+            <span class="status-pill">Out for delivery</span>
+          </div>
+          <ol class="timeline">
+            <li class="done"><span class="tl-icon" aria-hidden="true">✓</span><div><strong>Paid</strong><p>Dec 27, 10:14</p></div></li>
+            <li class="done"><span class="tl-icon" aria-hidden="true">✓</span><div><strong>Shipped</strong><p>Dec 28, 14:40</p></div></li>
+            <li class="current"><span class="tl-icon" aria-hidden="true">●</span><div><strong>Out for delivery</strong><p>Dec 30, 08:15</p><p class="current-note">Current step · Arriving today by 8:00 PM</p></div></li>
+            <li><span class="tl-icon" aria-hidden="true">○</span><div><strong>Delivered</strong><p>Pending</p></div></li>
+          </ol>
+        </section>
+
+        <section class="card" aria-labelledby="shippingTitle">
+          <h2 id="shippingTitle">Shipping details</h2>
+          <p class="muted">Tracking number (UPS)</p>
+          <div class="tracking-row">
+            <code id="trackingNumber">1Z999AA10123456784</code>
+            <button class="mini-btn" id="copyTracking">Copy</button>
+          </div>
+          <p class="muted">Delivery address</p>
+          <p>Jordan Taylor · 742 Evergreen Ave, Apt 4B, Seattle, WA 98101</p>
+        </section>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-toast="Return started. A prepaid label was sent to your inbox.">Return item</button>
+          <button class="btn btn-primary" id="messageSeller">Message seller</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="screen" id="screen-inbox" aria-label="Inbox" hidden>
+      <header class="app-bar">
+        <h1 class="bar-title-left">Inbox</h1>
+        <button class="text-btn" data-go="accessibility">Accessibility</button>
+      </header>
+      <div class="scroll">
+        <div class="inbox-tabs" role="tablist" aria-label="Inbox sections">
+          <button role="tab" aria-selected="true" class="is-on" data-inbox="friends">Friends (3)</button>
+          <button role="tab" aria-selected="false" data-inbox="shops">Shops (2)</button>
+          <button role="tab" aria-selected="false" data-inbox="system">System (1)</button>
+        </div>
+
+        <div class="inbox-panel" id="panel-friends" role="tabpanel">
+          <p class="panel-intro">Personal messages from friends. Brand and shop updates are kept in Shops.</p>
+          <button class="msg-row" data-toast="Opening your chat with Maya Lin">
+            <span class="initials ini-maya" aria-hidden="true">ML</span>
+            <span class="msg-text"><span class="row-between"><strong>Maya Lin</strong><time>4m ago</time></span>
+            <span class="msg-preview">Sent you a recipe video to try tonight</span></span>
+            <span class="new-badge">1 new</span>
+          </button>
+          <button class="msg-row" data-toast="Opening your chat with Kenji Sato">
+            <span class="initials ini-kenji" aria-hidden="true">KS</span>
+            <span class="msg-text"><span class="row-between"><strong>Kenji Sato</strong><time>28m ago</time></span>
+            <span class="msg-preview">Are we still filming the studio tour at 3?</span></span>
+            <span class="new-badge">2 new</span>
+          </button>
+          <button class="msg-row" data-toast="Opening your chat with Marcus Cole">
+            <span class="initials ini-marcus" aria-hidden="true">MC</span>
+            <span class="msg-text"><span class="row-between"><strong>Marcus Cole</strong><time>2h ago</time></span>
+            <span class="msg-preview">Shared a new synth loop · Read</span></span>
+          </button>
+        </div>
+
+        <div class="inbox-panel" id="panel-shops" role="tabpanel" hidden>
+          <p class="panel-intro">Delivery updates and direct messages from TikTok Shop sellers.</p>
+          <article class="shop-msg card">
+            <div class="row-between"><h2>Lumia Studio</h2><span class="muted">Order #TK-48291</span></div>
+            <p class="status-line"><span class="status-dot" aria-hidden="true"></span>Out for delivery</p>
+            <p>Your Lumia Mini Tripod is with the local courier and arrives today by 8:00 PM.</p>
+            <button class="btn btn-primary btn-block" data-go="order">View order detail</button>
+          </article>
+          <article class="shop-msg card">
+            <div class="row-between"><h2>AudioCraft Official</h2><span class="muted">Order #TK-47904</span></div>
+            <p class="status-line"><span class="status-dot shipped" aria-hidden="true"></span>Shipped</p>
+            <p>Seller message: “Thanks for your order! Your tracking link is now active.”</p>
+            <button class="btn btn-ghost btn-block" data-toast="Tracking for order TK-47904 opens here">View tracking</button>
+          </article>
+        </div>
+
+        <div class="inbox-panel" id="panel-system" role="tabpanel" hidden>
+          <p class="panel-intro">Account security, privacy, and app updates written in plain language.</p>
+          <article class="card system-msg">
+            <h2>New sign-in detected</h2>
+            <p class="muted">Today, 9:12 AM</p>
+            <p>Your account signed in on an iPhone 15 in Seattle, WA. If this was you, no action is needed.</p>
+            <button class="btn btn-ghost" data-toast="Your signed-in devices open here">Review devices</button>
+          </article>
+          <article class="card system-msg">
+            <h2>Captions turned on</h2>
+            <p class="muted">Yesterday</p>
+            <p>Every video in your feed now shows closed captions automatically. You can change this anytime in Accessibility.</p>
+            <button class="btn btn-ghost" data-go="accessibility">Open Accessibility</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE -->
+    <section class="screen screen-create" id="screen-create" aria-label="Create video" hidden>
+      <img class="create-media" id="createMedia" src="assets/desk-setup.jpg" alt="Creator desk setup with ring light, pour-over coffee, and microphone ready to record">
+      <div class="feed-shade" aria-hidden="true"></div>
+      <header class="create-top">
+        <button class="back-btn glass-btn" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Close</button>
+        <h1>Create video</h1>
+        <button class="text-btn glass-btn" data-toast="You have 2 drafts saved">Drafts (2)</button>
+      </header>
+      <div class="create-side">
+        <button class="rail-btn" data-toast="Choose a sound for your video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+          <span>Add sound</span>
+        </button>
+        <button class="rail-btn" id="flipBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 3v5h-5M4 21v-5h5"/></svg>
+          <span>Flip</span>
+        </button>
+      </div>
+      <div class="create-panel">
+        <p class="cc cc-ready">Live auto-captions ready</p>
+        <p class="timer" id="recordTimer" aria-live="off">00:00 / 01:00</p>
+        <div class="segmented" role="group" aria-label="Clip length">
+          <button data-length="15">15s</button>
+          <button class="is-on" data-length="60" aria-pressed="true">60s</button>
+          <button data-length="180">3m</button>
+        </div>
+        <label class="toggle-row create-toggle">
+          <span><strong>Auto-generate captions</strong><small>Adds editable closed captions as soon as you finish recording.</small></span>
+          <input type="checkbox" id="autoCaptions" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <div class="create-actions">
+          <button class="create-action" data-toast="Effects open here">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg>Effects
+          </button>
+          <button class="record-btn" id="recordBtn" aria-pressed="false" aria-label="Record">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="create-action" data-toast="Upload a video from your library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-5 3 3 3-3 3 3"/></svg>Upload
+          </button>
+        </div>
+        <p class="record-label" id="recordLabel">Record</p>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" id="screen-profile" aria-label="Profile" hidden>
+      <header class="app-bar">
+        <h1 class="bar-title-left">Profile</h1>
+        <button class="text-btn" data-go="accessibility">Accessibility</button>
+      </header>
+      <div class="scroll">
+        <div class="profile-head">
+          <span class="initials ini-sam profile-avatar" aria-hidden="true">SC</span>
+          <h2>Sam Chen</h2>
+          <p class="muted">@samchen</p>
+          <p class="bio">Coffee, desk setups, and everyday tech. Closed captions always enabled.</p>
+          <dl class="stats">
+            <div><dt>Following</dt><dd>142</dd></div>
+            <div><dt>Followers</dt><dd>18.4K</dd></div>
+            <div><dt>Likes</dt><dd>312K</dd></div>
+          </dl>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-go="shop">My orders (2)</button>
+            <button class="btn btn-ghost" data-go="accessibility">Display settings</button>
+          </div>
+        </div>
+        <div class="inbox-tabs" role="tablist" aria-label="Profile videos">
+          <button role="tab" aria-selected="true" class="is-on" data-profile-tab="videos">Videos</button>
+          <button role="tab" aria-selected="false" data-profile-tab="saved">Saved</button>
+          <button role="tab" aria-selected="false" data-profile-tab="liked">Liked</button>
+        </div>
+        <div class="video-grid" id="videoGrid">
+          <button class="video-thumb" data-kind="videos liked"><img src="assets/desk-setup.jpg" alt=""><span class="cc-tag cc">Captions</span><span>Calm desk lighting guide</span></button>
+          <button class="video-thumb" data-kind="videos saved"><img src="assets/ring-light.jpg" alt=""><span class="cc-tag cc">Captions</span><span>Soft key light test</span></button>
+          <button class="video-thumb" data-kind="videos liked saved"><img src="assets/matcha-glass.jpg" alt=""><span class="cc-tag cc">Captions</span><span>2-minute iced matcha</span></button>
+          <button class="video-thumb" data-kind="videos"><img src="assets/tripod.jpg" alt=""><span class="cc-tag cc">Captions</span><span>Pocket magnetic tripod</span></button>
+          <button class="video-thumb" data-kind="saved"><img src="assets/headphones.jpg" alt=""><span class="cc-tag cc">Captions</span><span>Desk audio setup</span></button>
+          <button class="video-thumb" data-kind="liked"><img src="assets/matcha-hero.jpg" alt=""><span class="cc-tag cc">Captions</span><span>Matcha, slower mornings</span></button>
+        </div>
+        <p class="concept-note">Personal concept by Judith Lopez. Not affiliated with TikTok.</p>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section class="screen" id="screen-accessibility" aria-label="Accessibility settings" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <h1>Accessibility</h1>
+        <button class="text-btn" id="resetA11y">Reset</button>
+      </header>
+      <div class="scroll">
+        <section class="card" aria-labelledby="textSizeTitle">
+          <h2 id="textSizeTitle">Text size</h2>
+          <p class="muted">Minimum 16px across the app. Choose a larger size for captions, comments, and menus.</p>
+          <div class="segmented segmented-dark" role="group" aria-label="Text size">
+            <button class="is-on" data-textsize="16" aria-pressed="true">Default 16px</button>
+            <button data-textsize="17" aria-pressed="false">Large 17px</button>
+            <button data-textsize="18" aria-pressed="false">XL 18px</button>
+          </div>
+          <p class="preview-text" id="textPreview">Preview: Captions and inbox messages stay crisp and easy to read.</p>
+        </section>
+
+        <div class="card toggle-card">
+          <label class="toggle-row">
+            <span><strong>Reduce motion</strong><small>Turns off auto-playing transitions, parallax, and bouncing badges.</small></span>
+            <input type="checkbox" id="reduceMotion"><span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row">
+            <span><strong>Captions always on</strong><small>Shows high-contrast closed captions on every video and story thumbnail.</small></span>
+            <input type="checkbox" id="captionsToggle" checked><span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row">
+            <span><strong>High contrast</strong><small>Strengthens card outlines, button borders, and focus rings above 4.5:1.</small></span>
+            <input type="checkbox" id="contrastToggle"><span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row">
+            <span><strong>Haptic feedback</strong><small>Triggers a gentle tap vibration when switching tabs or toggling controls.</small></span>
+            <input type="checkbox" id="hapticToggle"><span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="concept-note">These settings work in this prototype. Try them, then visit Home, Shop and Inbox.</p>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main">
+      <button data-go="home" class="is-on" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9H14v-6h-4v6H4Z"/></svg><span>Home</span>
+      </button>
+      <button data-go="shop" aria-label="Shop, 2 orders in progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>Shop</span><span class="nav-badge" aria-hidden="true">2</span>
+      </button>
+      <button data-go="create" class="create-nav" aria-label="Create video">
+        <span class="create-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Create</span>
+      </button>
+      <button data-go="inbox" aria-label="Inbox, 3 new messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span>Inbox</span><span class="nav-badge" aria-hidden="true">3</span>
+      </button>
+      <button data-go="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>Profile</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
