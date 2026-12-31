@@ -21,7 +21,7 @@
       <div class="feed-shade" aria-hidden="true"></div>
       <header class="home-top">
         <div class="logo" aria-label="TikTok">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path class="note-cyan" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/><path class="note-pink" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/><path class="note-white" d="M41 8v29a10 10 0 1 1-7-9.6V17c2.5 2.7 6 4.3 10 4.5V13c-2-.3-3.6-1.1-4.8-2.4V8H41z"/></svg>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><path class="note-cyan" transform="translate(-1.7 1.3)" d="M31 4h6v4.4c2.2 2.6 5.1 4.2 8.4 4.2v8.6c-3.1 0-6-1-8.4-2.8v21.9c0 5.5-4.7 9.9-10.5 9.9S16.2 45.8 16.2 40.3s4.7-9.9 10.5-9.9c1.5 0 3 .3 4.3.9V4z"/><path class="note-pink" transform="translate(1.7 -1.3)" d="M31 4h6v4.4c2.2 2.6 5.1 4.2 8.4 4.2v8.6c-3.1 0-6-1-8.4-2.8v21.9c0 5.5-4.7 9.9-10.5 9.9S16.2 45.8 16.2 40.3s4.7-9.9 10.5-9.9c1.5 0 3 .3 4.3.9V4z"/><path class="note-white" d="M31 4h6v4.4c2.2 2.6 5.1 4.2 8.4 4.2v8.6c-3.1 0-6-1-8.4-2.8v21.9c0 5.5-4.7 9.9-10.5 9.9S16.2 45.8 16.2 40.3s4.7-9.9 10.5-9.9c1.5 0 3 .3 4.3.9V4z"/></svg>
           <span>TikTok</span>
         </div>
         <nav class="feed-tabs" role="tablist" aria-label="Feed">
@@ -150,7 +150,7 @@
     <section class="screen" id="screen-shop" aria-label="TikTok Shop" hidden>
       <header class="app-bar">
         <h1 class="bar-title-left">TikTok Shop</h1>
-        <button class="cart-btn" id="cartBtn" data-toast="Your cart has 1 item">Cart <span class="cart-count" id="cartCount">1</span></button>
+        <button class="cart-btn" id="cartBtn" data-go="cart" aria-label="Open cart, 1 item">Cart <span class="cart-count" id="cartCount">1</span></button>
       </header>
       <div class="scroll">
         <label class="search-box">
@@ -162,9 +162,9 @@
         <section class="orders-card" aria-labelledby="ordersTitle">
           <div class="row-between">
             <h2 id="ordersTitle">My orders (2)</h2>
-            <button class="text-btn" data-go="order">View all</button>
+            <button class="text-btn" data-go="orders" aria-label="View all 2 orders">View all</button>
           </div>
-          <button class="order-row" data-go="order">
+          <button class="order-row" data-open-order="lumia" data-return="shop" aria-label="View order TK-48291, Lumia Mini Tripod, out for delivery today">
             <img src="assets/tripod.jpg" alt="">
             <span class="order-row-text">
               <strong>Lumia Mini Tripod</strong>
@@ -179,7 +179,7 @@
             <li><span aria-hidden="true">○</span>Delivered</li>
           </ol>
           <div class="btn-row">
-            <button class="btn btn-primary" data-go="order">Track order</button>
+            <button class="btn btn-primary" data-open-order="lumia" data-return="shop">Track order</button>
             <button class="btn btn-ghost" data-toast="Returns and help open here">Returns &amp; help</button>
           </div>
         </section>
@@ -200,7 +200,7 @@
             <p class="cc-line cc">CC: “Soft key light for night shoots.”</p>
             <h3>Studio Ring Light</h3>
             <p class="rating"><span aria-hidden="true">★</span> 4.9 (410 reviews)</p>
-            <div class="row-between"><strong class="price">$28.00</strong><button class="mini-btn add-cart">Add</button></div>
+            <div class="row-between"><strong class="price">$28.00</strong><button class="mini-btn add-cart" data-product="ring-light" aria-label="Add Studio Ring Light to cart">Add</button></div>
           </article>
           <article class="product-card" data-cat="skincare" data-name="barrier serum fragrance-free skincare">
             <div class="serum-visual" role="img" aria-label="Barrier serum bottle illustration">
@@ -209,50 +209,165 @@
             <p class="cc-line cc">CC: “Fragrance-free daily serum.”</p>
             <h3>Barrier Serum</h3>
             <p class="rating"><span aria-hidden="true">★</span> 4.8 (892 reviews)</p>
-            <div class="row-between"><strong class="price">$22.50</strong><button class="mini-btn add-cart">Add</button></div>
+            <div class="row-between"><strong class="price">$22.50</strong><button class="mini-btn add-cart" data-product="barrier-serum" aria-label="Add Barrier Serum to cart">Add</button></div>
           </article>
           <article class="product-card" data-cat="gear" data-name="lumia magnetic mini tripod">
             <img src="assets/tripod.jpg" alt="Lumia magnetic mini tripod in matte black">
             <p class="cc-line cc">CC: “Snaps onto your phone in one second.”</p>
             <h3>Lumia Mini Tripod</h3>
             <p class="rating"><span aria-hidden="true">★</span> 4.7 (1,204 reviews)</p>
-            <div class="row-between"><strong class="price">$34.99</strong><button class="mini-btn add-cart">Add</button></div>
+            <div class="row-between"><strong class="price">$34.99</strong><button class="mini-btn add-cart" data-product="lumia-tripod" aria-label="Add Lumia Mini Tripod to cart">Add</button></div>
           </article>
           <article class="product-card" data-cat="audio desk" data-name="audiocraft wireless headphones earbuds audio">
             <img src="assets/headphones.jpg" alt="Wireless headphones resting beside a creator desk">
             <p class="cc-line cc">CC: “Clean audio for desk recordings.”</p>
             <h3>AudioCraft Headphones</h3>
             <p class="rating"><span aria-hidden="true">★</span> 4.6 (318 reviews)</p>
-            <div class="row-between"><strong class="price">$59.00</strong><button class="mini-btn add-cart">Add</button></div>
+            <div class="row-between"><strong class="price">$59.00</strong><button class="mini-btn add-cart" data-product="audiocraft-headphones" aria-label="Add AudioCraft Headphones to cart">Add</button></div>
           </article>
         </div>
         <p class="empty-note" id="productEmpty" hidden>No products match that search. Try “ring light” or “serum”.</p>
       </div>
     </section>
 
+    <!-- CART -->
+    <section class="screen" id="screen-cart" aria-label="Shopping cart" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <h1>Cart</h1>
+        <span class="bar-note" id="cartHeaderCount">1 item</span>
+      </header>
+      <div class="scroll">
+        <div id="cartItems" class="cart-items" aria-label="Items in your cart"></div>
+        <div class="empty-cart card" id="cartEmpty" hidden>
+          <h2>Your cart is empty</h2>
+          <p class="muted">Add something from TikTok Shop and it will appear here.</p>
+          <button class="btn btn-primary btn-block" data-go="shop">Continue shopping</button>
+        </div>
+        <section class="card summary-card" id="cartSummary" aria-labelledby="cartSummaryTitle">
+          <h2 id="cartSummaryTitle">Order summary</h2>
+          <dl class="summary-lines">
+            <div><dt>Subtotal</dt><dd id="cartSubtotal">$0.00</dd></div>
+            <div><dt>Shipping</dt><dd id="cartShipping">$0.00</dd></div>
+            <div class="summary-total"><dt>Total</dt><dd id="cartTotal">$0.00</dd></div>
+          </dl>
+          <p class="muted summary-note" id="shippingNote">Free standard shipping on orders over $50.</p>
+          <p class="sr-only" id="cartLive" aria-live="polite"></p>
+          <button class="btn btn-primary btn-block" id="goCheckout">Checkout</button>
+          <button class="btn btn-ghost btn-block" data-go="shop">Continue shopping</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="screen" id="screen-checkout" aria-label="Checkout" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <h1>Checkout</h1>
+        <span class="bar-note">Secure</span>
+      </header>
+      <div class="scroll">
+        <section class="card" aria-labelledby="checkoutItemsTitle">
+          <h2 id="checkoutItemsTitle">Items</h2>
+          <div id="checkoutItems" class="checkout-items"></div>
+        </section>
+        <section class="card" aria-labelledby="deliveryMethodTitle">
+          <h2 id="deliveryMethodTitle">Delivery</h2>
+          <p class="checkout-address"><strong>Jordan Taylor</strong><br>742 Evergreen Ave, Apt 4B<br>Seattle, WA 98101</p>
+          <div class="delivery-options" role="radiogroup" aria-label="Delivery method">
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="standard" checked>
+              <span><strong>Standard</strong><small>Arrives in 3-5 days</small></span>
+              <strong id="standardShippingPrice">$4.99</strong>
+            </label>
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="express">
+              <span><strong>Express</strong><small>Arrives tomorrow</small></span>
+              <strong>$9.99</strong>
+            </label>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="paymentTitle">
+          <h2 id="paymentTitle">Payment</h2>
+          <label class="field-label" for="cardNumber">Card number</label>
+          <input class="text-input" id="cardNumber" inputmode="numeric" autocomplete="cc-number" value="4242 4242 4242 4242">
+          <div class="field-row">
+            <span><label class="field-label" for="cardExpiry">Expiry</label><input class="text-input" id="cardExpiry" autocomplete="cc-exp" value="12/28"></span>
+            <span><label class="field-label" for="cardCvc">CVC</label><input class="text-input" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" value="123"></span>
+          </div>
+          <p class="muted summary-note">Demo checkout. No real payment is processed.</p>
+        </section>
+        <section class="card summary-card" aria-labelledby="checkoutSummaryTitle">
+          <h2 id="checkoutSummaryTitle">Order summary</h2>
+          <dl class="summary-lines">
+            <div><dt>Subtotal</dt><dd id="checkoutSubtotal">$0.00</dd></div>
+            <div><dt>Shipping</dt><dd id="checkoutShipping">$0.00</dd></div>
+            <div class="summary-total"><dt>Total</dt><dd id="checkoutTotal">$0.00</dd></div>
+          </dl>
+          <p class="sr-only" id="checkoutLive" aria-live="polite"></p>
+          <button class="btn btn-primary btn-block" id="placeOrder">Place order</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION -->
+    <section class="screen" id="screen-confirmation" aria-label="Order confirmation" hidden>
+      <header class="app-bar">
+        <span class="bar-note"></span>
+        <h1>Order placed</h1>
+        <span class="bar-note"></span>
+      </header>
+      <div class="scroll">
+        <section class="card confirmation-card" aria-labelledby="confirmationTitle">
+          <span class="confirmation-icon" aria-hidden="true">✓</span>
+          <h2 id="confirmationTitle">Thanks, your order is confirmed</h2>
+          <p class="muted" id="confirmationText">Order #TK-48310 · Arriving in 3-5 days</p>
+          <dl class="summary-lines confirmation-lines">
+            <div><dt>Items</dt><dd id="confirmationItems">1</dd></div>
+            <div><dt>Total paid</dt><dd id="confirmationTotal">$0.00</dd></div>
+          </dl>
+          <button class="btn btn-primary btn-block" id="viewNewOrder">View order</button>
+          <button class="btn btn-ghost btn-block" data-go="shop">Continue shopping</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="screen" id="screen-orders" aria-label="My orders" hidden>
+      <header class="app-bar">
+        <button class="back-btn" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <h1>My orders</h1>
+        <span class="bar-note" id="ordersCountLabel">2 orders</span>
+      </header>
+      <div class="scroll">
+        <p class="panel-intro" id="ordersIntro">Two orders in progress. Open one to see tracking, delivery details and seller messages.</p>
+        <div class="orders-list" id="ordersList" role="list" aria-label="Orders in progress"></div>
+      </div>
+    </section>
+
     <!-- ORDER DETAIL -->
     <section class="screen" id="screen-order" aria-label="Order detail" hidden>
       <header class="app-bar">
-        <button class="back-btn" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
+        <button class="back-btn" id="orderBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Back</button>
         <h1>Order detail</h1>
-        <button class="text-btn" data-toast="Help for this order opens here">Help</button>
+        <button class="text-btn" id="orderHelp">Help</button>
       </header>
       <div class="scroll">
         <div class="order-head card">
-          <img src="assets/tripod.jpg" alt="Lumia Magnetic Mini Tripod in matte black">
+          <img id="orderImage" src="assets/tripod.jpg" alt="Lumia Magnetic Mini Tripod in matte black">
           <div>
-            <h2>Lumia Magnetic Mini Tripod</h2>
-            <p class="muted">Matte Black · Qty 1 · <strong class="price">$34.99</strong></p>
-            <p class="seller">Lumia Studio <span class="verified-word">Verified seller</span></p>
+            <h2 id="orderTitle">Lumia Magnetic Mini Tripod</h2>
+            <p class="muted" id="orderMeta">Matte Black · Qty 1 · $34.99</p>
+            <p class="seller" id="orderSeller">Lumia Studio · Order #TK-48291 <span class="verified-word">Verified seller</span></p>
           </div>
         </div>
 
         <section class="card" aria-labelledby="deliveryTitle">
           <div class="row-between">
             <h2 id="deliveryTitle">Delivery status</h2>
-            <span class="status-pill">Out for delivery</span>
+            <span class="status-pill" id="orderStatus">Out for delivery</span>
           </div>
-          <ol class="timeline">
+          <ol class="timeline" id="orderTimeline">
             <li class="done"><span class="tl-icon" aria-hidden="true">✓</span><div><strong>Paid</strong><p>Dec 27, 10:14</p></div></li>
             <li class="done"><span class="tl-icon" aria-hidden="true">✓</span><div><strong>Shipped</strong><p>Dec 28, 14:40</p></div></li>
             <li class="current"><span class="tl-icon" aria-hidden="true">●</span><div><strong>Out for delivery</strong><p>Dec 30, 08:15</p><p class="current-note">Current step · Arriving today by 8:00 PM</p></div></li>
@@ -262,7 +377,7 @@
 
         <section class="card" aria-labelledby="shippingTitle">
           <h2 id="shippingTitle">Shipping details</h2>
-          <p class="muted">Tracking number (UPS)</p>
+          <p class="muted" id="trackingLabel">Tracking number (UPS)</p>
           <div class="tracking-row">
             <code id="trackingNumber">1Z999AA10123456784</code>
             <button class="mini-btn" id="copyTracking">Copy</button>
@@ -318,13 +433,13 @@
             <div class="row-between"><h2>Lumia Studio</h2><span class="muted">Order #TK-48291</span></div>
             <p class="status-line"><span class="status-dot" aria-hidden="true"></span>Out for delivery</p>
             <p>Your Lumia Mini Tripod is with the local courier and arrives today by 8:00 PM.</p>
-            <button class="btn btn-primary btn-block" data-go="order">View order detail</button>
+            <button class="btn btn-primary btn-block" data-open-order="lumia" data-return="inbox">View order detail</button>
           </article>
           <article class="shop-msg card">
             <div class="row-between"><h2>AudioCraft Official</h2><span class="muted">Order #TK-47904</span></div>
             <p class="status-line"><span class="status-dot shipped" aria-hidden="true"></span>Shipped</p>
             <p>Seller message: “Thanks for your order! Your tracking link is now active.”</p>
-            <button class="btn btn-ghost btn-block" data-toast="Tracking for order TK-47904 opens here">View tracking</button>
+            <button class="btn btn-ghost btn-block" data-open-order="audiocraft" data-return="inbox">View tracking</button>
           </article>
         </div>
 
@@ -411,7 +526,7 @@
             <div><dt>Likes</dt><dd>312K</dd></div>
           </dl>
           <div class="btn-row">
-            <button class="btn btn-primary" data-go="shop">My orders (2)</button>
+            <button class="btn btn-primary" data-go="orders">My orders (2)</button>
             <button class="btn btn-ghost" data-go="accessibility">Display settings</button>
           </div>
         </div>
